@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>画像比較ビューア</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ヘッダー -->
+        <header id="header">
+            <h1>画像比較ビューア</h1>
+            <div class="controls">
+                <label class="file-input-label">
+                    <input type="file" id="fileInput" multiple accept="image/*">
+                    画像を追加
+                </label>
+                <button id="clearAll" class="btn-clear">すべてクリア</button>
+            </div>
+        </header>
+
+        <!-- グリッド表示モード -->
+        <main id="gridView" class="grid-view">
+            <div id="dropZone" class="drop-zone">
+                <p>ここに画像をドラッグ＆ドロップ<br>または上のボタンから選択<br>(最大10枚)</p>
+            </div>
+            <div id="imageGrid" class="image-grid"></div>
+        </main>
+
+        <!-- 単一表示モード -->
+        <div id="singleView" class="single-view hidden">
+            <div class="single-view-header">
+                <span id="imageCounter">1 / 1</span>
+                <button id="backToGrid" class="btn-back">グリッドに戻る (Esc)</button>
+            </div>
+            <div class="single-view-content">
+                <button id="prevImage" class="nav-btn prev-btn">&#10094;</button>
+                <div id="singleImageContainer" class="single-image-container">
+                    <img id="singleImage" src="" alt="選択された画像">
+                    <span id="singleImageFilename" class="single-image-filename"></span>
+                </div>
+                <button id="nextImage" class="nav-btn next-btn">&#10095;</button>
+            </div>
+            <div class="thumbnail-strip" id="thumbnailStrip"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
